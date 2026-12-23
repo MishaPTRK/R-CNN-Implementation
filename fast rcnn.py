@@ -16,9 +16,7 @@ class_names = weights.meta["categories"]
 backbone = nn.Sequential(*list(full_model.children())[:-2]).to(device)
 fc_head = full_model.fc.to(device)
 
-img_transform = transforms.Compose([
-    transforms.ToTensor(),
-    transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),])
+img_transform = transforms.Compose([transforms.ToTensor(),transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),])
 
 
 def get_region_proposals(img_bgr, max_proposals=200):
@@ -30,6 +28,7 @@ def get_region_proposals(img_bgr, max_proposals=200):
 
 
 def run_fast_rcnn(image_path, threshold=0.5, nms_threshold=0.3, max_proposals=200):
+
     img_bgr = cv2.imread(image_path)
     if img_bgr is None:
         raise FileNotFoundError(f"Не вдалося відкрити файл: {image_path}")

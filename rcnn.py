@@ -26,7 +26,7 @@ def get_region_propasal(img, max_proposal = 200):
     return rects[:max_proposal]
 
 
-def run_rcnn(image_path, threshold=0.5, nms_treshold=0.3, max_proposal=200):
+def run_rcnn(image_path, threshold=0.5, nms_treshold=0.3, max_proposal=20):
     img = cv2.imread(image_path)
     img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
     h_img, w_img = img_rgb.shape[:2]
@@ -44,6 +44,8 @@ def run_rcnn(image_path, threshold=0.5, nms_treshold=0.3, max_proposal=200):
         crop_pil = Image.fromarray(crop)
         crops.append(preproces(crop_pil))
         valid_rects.append([x,y,w,h])
+
+        img = cv2.rectangle(img,(x,y),(x+w,y+h),(0,0,0),2)
 
     if not crops:
         print("no valid rect")
